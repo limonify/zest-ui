@@ -59,10 +59,15 @@ export function useNumberFieldStepperButton(
   const direction = isIncrement ? 1 : -1;
 
   const [pressed, setPressed] = React.useState(false);
+  // What the release checks. A press that turns into a scroll ends straight away,
+  // before `pressed` has re-rendered, and its release would see `false` and leave
+  // the repeat running forever.
+  const pressedRef = React.useRef(false);
 
   const step = useStableCallback(() => incrementValue(getStepAmount(), { direction, reason }));
 
   const stop = useStableCallback(() => {
+    pressedRef.current = false;
     startTimeout.clear();
     tickInterval.clear();
     setPressed(false);
@@ -93,6 +98,7 @@ export function useNumberFieldStepperButton(
             return;
           }
 
+          pressedRef.current = true;
           setPressed(true);
           step();
 
@@ -101,7 +107,7 @@ export function useNumberFieldStepperButton(
           });
         },
         onPressOut() {
-          if (!pressed) {
+          if (!pressedRef.current) {
             return;
           }
 

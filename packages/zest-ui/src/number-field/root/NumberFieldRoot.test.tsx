@@ -340,6 +340,29 @@ describe('NumberField', () => {
       }
     });
 
+    it('stops repeating when the press ends before it re-renders', async () => {
+      // A press that turns into a scroll: Pressable calls onPressOut straight
+      // after onPressIn, before the pressed state has re-rendered the button.
+      jest.useFakeTimers();
+      try {
+        await render(<TestNumberField defaultValue={0} />);
+
+        // One act: React renders only once it ends, so the release reaches the
+        // handlers of the render before the press.
+        await act(async () => {
+          fireEvent(screen.getByTestId('increment'), 'pressIn', { nativeEvent: {} });
+          fireEvent(screen.getByTestId('increment'), 'pressOut', { nativeEvent: {} });
+        });
+        await act(async () => {
+          jest.advanceTimersByTime(400 + 60 * 10);
+        });
+
+        expect(inputValue()).toBe('1');
+      } finally {
+        jest.useRealTimers();
+      }
+    });
+
     it('stops repeating at the boundary', async () => {
       jest.useFakeTimers();
       try {
