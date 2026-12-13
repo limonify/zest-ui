@@ -2,6 +2,13 @@
 
 All notable changes to `@limonify/zest-ui` are documented here.
 
+## [0.12.8](https://github.com/limonify/zest-ui/compare/v0.12.7...v0.12.8) (2026-12-13)
+
+
+### Bug Fixes
+
+* **number-field:** stop the stepper repeat when a press turns into a scroll ([#17](https://github.com/limonify/zest-ui/issues/17)) ([07a7bb0](https://github.com/limonify/zest-ui/commit/07a7bb080f145bbc96f41450a521711ef5ddfe49))
+
 ## [0.12.7](https://github.com/limonify/zest-ui/compare/v0.12.6...v0.12.7) (2026-11-05)
 
 
