@@ -200,6 +200,24 @@ describe('NumberField parse', () => {
       expect(parseNumber('1.234.567,89', 'en-US')).toBe(1234.56789);
     });
 
+    it('reads a lone separator that cannot be grouping as the decimal', () => {
+      // A phone pad offers both keys; "4.5" in Turkish is not 45.
+      expect(parseNumber('4.5', 'tr-TR')).toBe(4.5);
+      expect(parseNumber('12.75', 'tr-TR')).toBe(12.75);
+      expect(parseNumber('4,5', 'en-US')).toBe(4.5);
+      expect(parseNumber('0.5', 'de-DE')).toBe(0.5);
+      expect(parseNumber('1.', 'tr-TR')).toBe(1);
+    });
+
+    it('still reads a real group as grouping', () => {
+      expect(parseNumber('1.250', 'tr-TR')).toBe(1250);
+      expect(parseNumber('1,250', 'en-US')).toBe(1250);
+      expect(parseNumber('1.234.567', 'tr-TR')).toBe(1234567);
+      expect(parseNumber('1.234,5', 'tr-TR')).toBe(1234.5);
+      expect(parseNumber('4,5', 'tr-TR')).toBe(4.5);
+      expect(parseNumber('1 234,5', 'fr-FR')).toBe(1234.5);
+    });
+
     it('returns null for empty and whitespace-only input', () => {
       expect(parseNumber('')).toBe(null);
       expect(parseNumber('   ')).toBe(null);

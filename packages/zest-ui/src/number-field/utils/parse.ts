@@ -168,6 +168,22 @@ export function parseNumber(
     }
   }
 
+  // A lone group separator that cannot be one is the decimal separator typed
+  // with the wrong key. Phone number pads put both '.' and ',' a thumb apart,
+  // so in a ',' locale "4.5" reaches here as often as "4,5" — and stripping the
+  // '.' as grouping would turn a 4.5 m width into 45. A group always has three
+  // digits after it, so one separator, no decimal and any other digit count
+  // can only mean a decimal. "1.250" (one group, three digits) is still 1250.
+  if (group && decimal && groupRegex && group.length === 1 && !/\p{Zs}|['’]/u.test(group)) {
+    const groups = input.match(groupRegex);
+    if (groups?.length === 1 && !input.includes(decimal)) {
+      const digitsAfter = /^\p{Nd}*/u.exec(input.slice(input.indexOf(group) + 1))?.[0] ?? '';
+      if (digitsAfter.length !== 3) {
+        input = input.replace(group, decimal);
+      }
+    }
+  }
+
   const replacements: Array<[RegExp | null, string | ((m: string) => string)]> = [
     [groupRegex, ''],
     [decimal ? new RegExp(escapeRegExp(decimal), 'g') : null, '.'],
