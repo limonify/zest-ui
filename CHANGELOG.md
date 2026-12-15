@@ -2,6 +2,13 @@
 
 All notable changes to `@limonify/zest-ui` are documented here.
 
+## [0.12.9](https://github.com/limonify/zest-ui/compare/v0.12.8...v0.12.9) (2026-12-15)
+
+
+### Bug Fixes
+
+* **number-field:** read a lone separator that cannot group as the decimal ([#19](https://github.com/limonify/zest-ui/issues/19)) ([604f044](https://github.com/limonify/zest-ui/commit/604f044626d0c759fc05a372a1edc15a5d6107a2))
+
 ## [0.12.8](https://github.com/limonify/zest-ui/compare/v0.12.7...v0.12.8) (2026-12-13)
 
 
